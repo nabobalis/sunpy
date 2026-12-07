@@ -239,7 +239,9 @@ class QueryResponseTable(QTable):
             [keys.remove(key) for key in self.hide_keys if key in keys]
 
         if self.display_keys != slice(None):
-            keys = [dk for dk in self.display_keys if dk in keys]
+            # With none of the display keys in the table, show every column:
+            # an empty list of columns would select no rows instead.
+            keys = [dk for dk in self.display_keys if dk in keys] or keys
 
         table = self[keys]
         # The slicing operation resets display and hide keys to default, but we

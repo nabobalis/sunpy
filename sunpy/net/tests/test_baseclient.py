@@ -65,3 +65,13 @@ def test_convert_row_to_table(dummy_response):
     assert example(None, dummy_response) is dummy_response
     # This is a single row table anyway
     assert example(None, dummy_response[0]) == dummy_response
+
+
+def test_display_table_without_any_display_key():
+    # A row slice restores the default display keys of a JSOC response,
+    # and the output of show() need not contain any of them.
+    response = jsoc.JSOCResponse({"T_REC": ["a", "b"], "T_OBS": ["c", "d"], "QUALITY": [0, 1]})
+    sliced = response.show("T_OBS", "QUALITY")[:1]
+    assert len(sliced._display_table) == 1
+    assert sliced._display_table.colnames == ["T_OBS", "QUALITY"]
+    assert "c" in str(sliced)
